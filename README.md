@@ -48,4 +48,11 @@ git tag -s v2 -m "Cycle 2 media"
 git push origin main --tags
 ```
 
-Then update the `CDN` constant in `dev-requests.html` to the new tag.
+Then bump the tag in the consuming page. The URLs are written out literally, so
+in `landing-page/pages/dev-requests.html` replace every `tw-dev-requests-assets@v1`
+with the new tag:
+
+```bash
+sed -i '' 's|tw-dev-requests-assets@v1|tw-dev-requests-assets@v2|g' \
+  landing-page/pages/dev-requests.html
+```
